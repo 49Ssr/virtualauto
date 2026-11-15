@@ -7,6 +7,8 @@ requirement for every tool.
 - [`addon/virtualauto_blender/`](addon/virtualauto_blender/) contains the first
   artist-facing development add-on.
 - [`scripts/`](scripts/README.md) contains Blender-hosted headless entrypoints.
+- [Resumable image rendering](render_sequence/README.md) writes PNG sequences
+  with automatic crash recovery and bounded render batches.
 - [Continuum Flow variant](../../external/ContinuumFlow.md) contains the small
   source patch, repeatable Windows package build and Blender/OpenCL checks.
 - [`mcp/`](mcp/README.md) pins and operates the official live Blender bridge.
