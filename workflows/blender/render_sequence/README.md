@@ -73,3 +73,15 @@ encode the final delivery video there.
 crash/resume, preservation of completed frames, truncated output, repeated
 failure and a hung worker. Use Blender's worker `--measure` option for a real
 frame at both PNG bit depths before a long production run.
+
+## Render speed
+
+Blender 5.3's DLSS Ray Reconstruction is a Cycles **viewport** denoiser. It is
+not available for final-render denoising, so it does not accelerate this PNG
+sequence through DLSS. The final render still uses the scene's OpenImageDenoise
+or OptiX settings. See the [Blender GPU rendering manual](https://docs.blender.org/manual/en/5.3/render/cycles/gpu_rendering.html).
+
+Compare versions using the same saved scene, required add-ons, camera, GPU,
+resolution and sampling settings. Measure warm frames separately from the first
+render, which includes setup costs. Check more than one shot and inspect fine
+smoke, rain and glass before accepting a higher adaptive noise threshold.
