@@ -38,6 +38,7 @@ No claim in this directory is `VA-VALIDATED` yet.
 - [DriveClubFS gap audit](TOOL_GAP_AUDIT.md)
 - [F40 first-target plan](F40_TARGET.md)
 - [Open questions and experiments](OPEN_QUESTIONS.md)
+- [McLaren F1 LM steering retarget](F1_LM_STEERING.md)
 - [Source register](SOURCE_REGISTER.md)
 
 ## Governing principle

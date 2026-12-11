@@ -1,0 +1,43 @@
+# McLaren F1 LM steering retarget
+
+## Source observations
+
+The private F1 LM motion pack contains 54 clips with a Driveclub Nexus header
+followed by a little-endian Sony Edge `60AE` payload. The tested clips use sparse
+120 Hz joint tracks. Rotation keys in the observed packing occupy six bytes
+and reconstruct an XYZW unit quaternion from three stored components and the
+omitted component index. Joint remaps distinguish constant channels from
+sampled channels. Use the frame-block masks and their timeline offsets when
+reading sparse samples.
+
+The associated `60SE` skeleton contains 218 joint hashes, parent links and rest
+transforms. Lowercase ASCII CRC32 followed by XOR with `0xffffffff` matched all
+218 names available in the local donor skeleton. The parent graph also matched
+that skeleton. The local Blender check reopened three Actions and verified
+motion on the wrists and all 30 finger and thumb joints. Validation covers the observed fixed-width formats in the F1 LM pack. Some switch variants contain abrupt arm-track
+changes that need comparison with in-game playback. [Public Edge layout
+reference](https://github.com/Nacholmo/sinhonor/blob/main/crates/edge_anim/src/lib.rs)
+
+## Blender retarget checks
+
+Use the source rest and action transforms to recover local rotation deltas.
+Convert those deltas to the target bone rest bases before retargeting. Preserve
+the source skin weights and bone lengths. The wet-pass scene uses the decoded
+finger motion during release and feeds the wrist path from its own physics
+bake. The production steering wheel mesh is the contact reference.
+
+Measure grip on the armature-deformed mesh in wheel space. Read separate
+contact gaps at the palm pad and thumb and check penetration for the entire
+hand. The first fitted pose at frame 249 placed the nearest pads within about
+1 mm of the rim. It still put part of the index and middle finger bases more
+than 13 mm inside the wheel. Independent rays from these vertices encountered
+outward-facing wheel surfaces in six directions. This reproduces a retargeting
+defect in Blender after the rotation curves have been recovered.
+
+Check the direction of each finger segment. The base needs to pass around the
+outside of the tube before the next segments curl behind it. Verify both the
+resting grip and the handoff at integer frames and shutter samples. Record
+contact gaps, penetration depths and a cropped frame sequence through the
+catch. A clear cockpit frame alone can hide a penetrated finger behind the rim.
+
+The original source clips and production render evidence stay in the private workspace.
