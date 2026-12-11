@@ -40,4 +40,21 @@ resting grip and the handoff at integer frames and shutter samples. Record
 contact gaps, penetration depths and a cropped frame sequence through the
 catch. A clear cockpit frame alone can hide a penetrated finger behind the rim.
 
+## Wet pass validation
+
+The revised hold uses a stable finger shape with independent thumb and finger
+spacing. Pose the first phalanges to clear the outer rim before the later
+joints curl around its back. During a handoff the departing hand travels
+around the rim while the other keeps contact. This preserves the original bone
+lengths and skin weights. The released hand still uses the recovered finger
+animation.
+
+The evaluated Blender 5.2.3 scene was sampled across 214 cockpit frames and 104
+additional shutter poses. At frame 249 the mean gaps for the four closest palm
+vertices are approximately 0.9 mm and 1.1 mm. At frame 543, which reaches 338
+degrees of opposite lock, they are approximately 2.0 mm and 0.7 mm. A six-ray
+inside check found no rim penetration above 0.85 mm at either of those two
+frames. Retain the sampling tolerance and wheel-space scale with these
+measurements when comparing a later Blender edit.
+
 The original source clips and production render evidence stay in the private workspace.
