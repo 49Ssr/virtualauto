@@ -46,7 +46,8 @@ The revised hold uses a stable finger shape with independent thumb and finger
 spacing. Pose the first phalanges to clear the outer rim before the later
 joints curl around its back. During a handoff the departing hand travels
 around the rim while the other keeps contact. This preserves the original bone
-lengths and skin weights. The released hand still uses the recovered finger
+lengths and recovered phalange weights. The reduced rig combined the source
+wrist and palm influences. The released hand used the recovered finger
 animation.
 
 The evaluated Blender 5.2.3 scene was sampled across 214 cockpit frames and 104
@@ -71,5 +72,26 @@ second. The hands stay planted over that range. The full 720-frame input
 replay reproduced the chassis and steering bake. These are observations for
 this bend and camera edit. Use a timed cockpit and exterior playback to
 qualify the next edit before committing a full render.
+
+## Mesh and skeleton binding
+
+The visible 6,469-vertex donor body imported to Blender with zero vertex
+groups and no armature modifier. The position buffers and animation curves
+were verified independently. A complete skinned driver also needs the
+draw-call joint palette, the vertex influence weights, bind transforms and
+the original parent chain.
+
+The first Blender retarget merged palette slots 8–10 on one hand and 44–46 on
+the other into a single grip bone. In the source those three slots correspond
+to the wrist, palm and secondary palm. The ring and little finger roots
+follow the palm branches. Driving them directly from the wrist changes the
+skin deformation even when the recovered phalange curves retain their
+original values. A wheel-intersection test cannot validate that hierarchy.
+
+The replacement binding gives the three influences separate joints and
+restores their original parenting. Verify that a full donor grip looks
+credible in neutral pose, then fit that pose to the steering wheel. Use the
+forearm movement to support the wrist and keep the donor finger shapes
+through the fit.
 
 The original source clips and production render evidence stay in the private workspace.
