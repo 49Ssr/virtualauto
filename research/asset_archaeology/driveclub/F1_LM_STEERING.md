@@ -57,4 +57,19 @@ inside check found no rim penetration above 0.85 mm at either of those two
 frames. Retain the sampling tolerance and wheel-space scale with these
 measurements when comparing a later Blender edit.
 
+## Motion review
+
+The 338-degree cut was rejected in playback. Late steering changed from +43
+degrees to -299 degrees in seven frames at 24 fps. Tight hand-to-rim contact
+and reproducible physics did not make that action appropriate to this road.
+The earlier controller imposed an opposite-lock hold over the measured slip.
+
+The subsequent pass plans entry speed from the guide curve and lets the
+four-contact vehicle response determine the amount of correction. The
+steering-wheel maximum is 21.8 degrees, with a peak rate of 37.9 degrees per
+second. The hands stay planted over that range. The full 720-frame input
+replay reproduced the chassis and steering bake. These are observations for
+this bend and camera edit. Use a timed cockpit and exterior playback to
+qualify the next edit before committing a full render.
+
 The original source clips and production render evidence stay in the private workspace.
