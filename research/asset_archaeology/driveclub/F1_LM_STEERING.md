@@ -94,4 +94,23 @@ credible in neutral pose, then fit that pose to the steering wheel. Use the
 forearm movement to support the wrist and keep the donor finger shapes
 through the fit.
 
+## Planted grip and wrist deformation
+
+The corrected palm hierarchy still left a crease where the forearm and hand
+met. A separate distal forearm weight band from the donor mesh helps carry
+that transition. Blend its pose between the forearm and wrist and enable
+volume preservation on the Armature modifier. For the opposed grip, transfer
+the accepted pose across the wheel in wheel space and reflect the source rest
+basis as well. A reflection of only the visible pose changes the hand's
+handedness and gives the finger joints the wrong axes.
+
+Fit the mirrored pose back to the actual rim and solve both forearms from
+those contacts. The final 720-frame replay uses continuously interpolated
+road position, with 22.6 degrees of peak steering-wheel rotation and a peak
+rate of 35.4 degrees per second. Both hands can hold the rim through that
+range. The evaluated rig showed no rim penetration of 0.8 mm or more and no
+overlap between the isolated finger surfaces in 124 samples across the two
+cockpit shots, including fractional frames. This validates the planted grip
+used in the cut. A hand release would need a new contact and motion review.
+
 The original source clips and production render evidence stay in the private workspace.
